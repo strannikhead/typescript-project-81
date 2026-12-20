@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "coverage/",
+    "__fixtures__/",
+    ".idea/",
+    ".github/workflows/hexlet-check.yml",
+    ".github/workflows/README.md"
+  ]
+}
