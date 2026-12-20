@@ -26,5 +26,5 @@ const renderField = (field: FormField): string => {
 
 export default function renderForm(form: Form): string {
   const content = form.fields.map(renderField).join('');
-  return new Tag('form', { action: form.action, method: form.method }, content).toString();
+  return new Tag('form', { method: form.method, action: form.action }, content).toString();
 }

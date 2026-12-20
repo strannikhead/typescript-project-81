@@ -11,25 +11,25 @@ describe('HexletCode.formFor', () => {
   test('renders an empty form with the default action and POST method', () => {
     const form = HexletCode.formFor(template, {}, () => {});
 
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   test('uses the supplied URL as the form action', () => {
     const form = HexletCode.formFor(template, { url: '/users' }, () => {});
 
-    expect(form).toBe('<form action="/users" method="post"></form>');
+    expect(form).toBe('<form method="post" action="/users"></form>');
   });
 
   test('supports an empty template', () => {
     const form = HexletCode.formFor({}, {}, () => {});
 
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   test('does not generate fields from template properties', () => {
     const form = HexletCode.formFor({ email: 'rob@example.com', age: 30 }, {}, () => {});
 
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   test('calls the callback once with a form builder', () => {
@@ -45,7 +45,7 @@ describe('HexletCode.formFor', () => {
     const options = Object.freeze({ url: '/users' });
 
     expect(HexletCode.formFor(entity, options, () => {})).toBe(
-      '<form action="/users" method="post"></form>',
+      '<form method="post" action="/users"></form>',
     );
     expect(entity).toEqual(template);
     expect(options).toEqual({ url: '/users' });
@@ -98,7 +98,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="name">Name</label><input name="name" type="email" value="rob@example.com"></form>',
+      '<form method="post" action="#"><label for="name">Name</label><input name="name" type="email" value="rob@example.com"></form>',
     );
   });
 
@@ -108,7 +108,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="job">Job</label><textarea cols="20" rows="40" name="job" class="job-input" placeholder="Your job">hexlet</textarea></form>',
+      '<form method="post" action="#"><label for="job">Job</label><textarea cols="20" rows="40" name="job" class="job-input" placeholder="Your job">hexlet</textarea></form>',
     );
   });
 
@@ -120,7 +120,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value=""><label for="age">Age</label><input name="age" type="text" value="0"><label for="active">Active</label><input name="active" type="text" value="false"></form>',
+      '<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value=""><label for="age">Age</label><input name="age" type="text" value="0"><label for="active">Active</label><input name="active" type="text" value="false"></form>',
     );
   });
 
@@ -168,7 +168,7 @@ describe('HexletCode.formFor', () => {
   test('renders a submit button without any fields or labels', () => {
     const form = HexletCode.formFor({}, {}, (f) => f.submit());
 
-    expect(form).toBe('<form action="#" method="post"><input type="submit" value="Save"></form>');
+    expect(form).toBe('<form method="post" action="#"><input type="submit" value="Save"></form>');
   });
 
   test('preserves the order of input and submit calls', () => {
@@ -179,14 +179,14 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><input type="submit" value="Before"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="After"></form>',
+      '<form method="post" action="#"><input type="submit" value="Before"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="After"></form>',
     );
   });
 
   test('preserves an explicitly empty submit caption', () => {
     const form = HexletCode.formFor({}, {}, (f) => f.submit(''));
 
-    expect(form).toBe('<form action="#" method="post"><input type="submit" value=""></form>');
+    expect(form).toBe('<form method="post" action="#"><input type="submit" value=""></form>');
   });
 
   test.each([
@@ -198,7 +198,7 @@ describe('HexletCode.formFor', () => {
     const form = HexletCode.formFor({ [name]: 'value' }, {}, (f) => f.input(name));
 
     expect(form).toBe(
-      `<form action="#" method="post"><label for="${name}">${label}</label><input name="${name}" type="text" value="value"></form>`,
+      `<form method="post" action="#"><label for="${name}">${label}</label><input name="${name}" type="text" value="value"></form>`,
     );
   });
 
@@ -217,7 +217,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="job" class="label-lg" tabindex="1">Job</label><input name="job" type="text" value="hexlet" class="job-input"></form>',
+      '<form method="post" action="#"><label for="job" class="label-lg" tabindex="1">Job</label><input name="job" type="text" value="hexlet" class="job-input"></form>',
     );
   });
 
@@ -239,7 +239,7 @@ describe('HexletCode.formFor', () => {
     const form = HexletCode.formFor(template, {}, (f) => f.input('name', { label: '' }));
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="name"></label><input name="name" type="text" value="rob"></form>',
+      '<form method="post" action="#"><label for="name"></label><input name="name" type="text" value="rob"></form>',
     );
   });
 

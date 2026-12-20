@@ -42,10 +42,10 @@ import HexletCode from '@hexlet/code';
 const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 
 HexletCode.formFor(template, {}, () => {});
-// <form action="#" method="post"></form>
+// <form method="post" action="#"></form>
 
 HexletCode.formFor(template, { url: '/users' }, () => {});
-// <form action="/users" method="post"></form>
+// <form method="post" action="/users"></form>
 ```
 
 Callback получает конструктор формы. Метод `input()` добавляет поле со значением
@@ -70,7 +70,7 @@ console.log(form);
 Результат (переносы строк добавлены для читаемости):
 
 ```html
-<form action="/users" method="post">
+<form method="post" action="/users">
   <label for="name">Name</label>
   <input name="name" type="text" value="rob" class="user-input" />
   <label for="job" class="label-lg">Profession</label>
