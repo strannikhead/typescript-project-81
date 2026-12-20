@@ -1,1 +1,1 @@
-export {default} from './HexletCode.js';
+export { default } from './HexletCode.js';

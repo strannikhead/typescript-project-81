@@ -13,13 +13,22 @@
     "url": "git+https://github.com/strannikhead/typescript-project-81.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "type": "module",
   "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
     "build": "tsc",
+    "prepack": "npm run build",
     "lint": "oxlint --max-warnings=0 && oxfmt --check",
     "lint-fix": "oxfmt --write && oxlint --fix --max-warnings=0",
     "typecheck": "tsc --project tsconfig.test.json",
